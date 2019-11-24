@@ -1,17 +1,21 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
+import { connect } from 'react-redux';
 import {
-	makeStyles,
-	Dialog,
-	DialogActions,
-	DialogContent,
-	DialogContentText,
-	DialogTitle,
-	TextField,
-	Button,
-	Fab,
-	Grid
-} from '@material-ui/core';
-import { Add as AddIcon, LoyaltyOutlined } from '@material-ui/icons';
+	getTags,
+	addTags,
+	deleteTags
+} from '../../../../actions/optionsActions';
+
+import { makeStyles } from '@material-ui/core/styles';
+import Dialog from '@material-ui/core/Dialog';
+import DialogActions from '@material-ui/core/DialogActions';
+import DialogContent from '@material-ui/core/DialogContent';
+import DialogTitle from '@material-ui/core/DialogTitle';
+import TextField from '@material-ui/core/TextField';
+import Button from '@material-ui/core/Button';
+import Fab from '@material-ui/core/Fab';
+import Grid from '@material-ui/core/Grid';
+import { Add as AddIcon } from '@material-ui/icons';
 import ModalList from './modalList/ModalList';
 
 const useStyles = makeStyles(theme => ({
@@ -23,8 +27,36 @@ const useStyles = makeStyles(theme => ({
 	}
 }));
 
-const CategoryModal = ({ show, set }) => {
+const BrandModal = ({
+	show,
+	set,
+	options: { tags },
+	getTags,
+	addTags,
+	deleteTags
+}) => {
 	const classes = useStyles();
+	const [title, setTitle] = useState('');
+	useEffect(() => {
+		if (tags === null) getTags();
+	}, []);
+
+	const onChange = e => setTitle(e.target.value);
+
+	const onaddTags = () => {
+		addTags({ title });
+		clearField();
+	};
+
+	const onDelCategory = _id => {
+		deleteTags(_id);
+		clearField();
+	};
+
+	const clearField = () => {
+		setTitle('');
+	};
+
 	return (
 		<div>
 			<Dialog
@@ -34,9 +66,8 @@ const CategoryModal = ({ show, set }) => {
 				maxWidth={'sm'}
 				aria-labelledby='form-dialog-title'
 			>
-				<DialogTitle id='form-dialog-title'>Category</DialogTitle>
+				<DialogTitle id='form-dialog-title'>Tags</DialogTitle>
 				<DialogContent>
-					<DialogContentText>Add and Delete Category</DialogContentText>
 					<Grid container>
 						<Grid item xs={12}>
 							<div>
@@ -45,9 +76,11 @@ const CategoryModal = ({ show, set }) => {
 										<TextField
 											autoFocus
 											margin='dense'
-											id='name'
-											label='Add Category'
+											name='title'
+											value={title}
+											label='Add Tag'
 											fullWidth
+											onChange={onChange}
 										/>
 									</div>
 									<div style={{ flex: 0 }}>
@@ -56,6 +89,7 @@ const CategoryModal = ({ show, set }) => {
 											aria-label='add'
 											mt={2}
 											style={{ marginLeft: 'auto' }}
+											onClick={onaddTags}
 										>
 											<AddIcon />
 										</Fab>
@@ -64,7 +98,7 @@ const CategoryModal = ({ show, set }) => {
 							</div>
 						</Grid>
 						<Grid item xs={12}>
-							<ModalList />
+							<ModalList data={tags} deleteItem={onDelCategory} />
 						</Grid>
 					</Grid>
 				</DialogContent>
@@ -78,4 +112,12 @@ const CategoryModal = ({ show, set }) => {
 	);
 };
 
-export default CategoryModal;
+const mapStateToProps = state => ({
+	options: state.options
+});
+
+export default connect(mapStateToProps, {
+	getTags,
+	addTags,
+	deleteTags
+})(BrandModal);
