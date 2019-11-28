@@ -66,7 +66,7 @@ const ProductCategory = ({
 		<div>
 			<Grid container spacing={5}>
 				<Grid item xs={6}>
-					<h1>Category</h1>
+					<h1>Product Category</h1>
 					<Grid item xs={12}>
 						<div>
 							<div className={classes.grid}>

@@ -6,6 +6,7 @@ import Fab from '@material-ui/core/Fab';
 import FormControl from '@material-ui/core/FormControl';
 import AddIcon from '@material-ui/icons/Add';
 import EditIcon from '@material-ui/icons/Edit';
+
 import { connect } from 'react-redux';
 import ProductList from './list/ProductList';
 import CategoryDropdown from './dropdowns/CategoryDropdown';
@@ -48,11 +49,13 @@ const ProductSubCategory = ({
 	useEffect(() => {
 		if (success) {
 			setError(null);
-			clearField(initialState);
+			clearField();
 		}
 	}, [success]);
 
-	const onChange = e => setData({ ...data, [e.target.name]: e.target.value });
+	const onChange = e => {
+		setData({ ...data, [e.target.name]: e.target.value });
+	};
 
 	const onAddSubCategory = () => {
 		addSubCategory(data);
@@ -63,14 +66,14 @@ const ProductSubCategory = ({
 	};
 
 	const clearField = () => {
-		setData({});
+		setData({ ...data, ['title']: '' });
 	};
 
 	return (
 		<div>
 			<Grid container spacing={5}>
 				<Grid item xs={6}>
-					<h1>{'Sub Category'}</h1>
+					<h1>Product SubCategory</h1>
 					<Grid item xs={12}>
 						<FormControl style={{ width: '100%', marginBottom: '5px' }}>
 							<CategoryDropdown value={data.category} onChange={onChange} />
