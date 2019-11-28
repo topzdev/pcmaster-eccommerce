@@ -12,7 +12,7 @@ const CategoryDropdown = ({
 	getCategory
 }) => {
 	useEffect(() => {
-		if (categories != null) getCategory();
+		if (categories == null) getCategory();
 	}, []);
 	return (
 		<Fragment>
