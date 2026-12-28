@@ -3,19 +3,23 @@ import React, { Fragment, useState } from 'react';
 import SearchBar from '../search/SearchBar';
 import MenuList from './MenuList';
 import BackDrop from '../../utils/Backdrop';
+import drpComputer from '../../../resources/images/drp-computer.jpg';
+import drpComponents from '../../../resources/images/drp-computer.jpg';
+import drpPeripherals from '../../../resources/images/drp-peripherals.jpg';
+import drpNet from '../../../resources/images/drp-netdevices.jpg';
+import drpAccessories from '../../../resources/images/drp-acessories.jpg';
+import drpGadgets from '../../../resources/images/drp-gadgets.jpg';
 
 const MenuBar = ({ show, setShow }) => {
 	const menu = [
 		{
 			title: 'Computer',
-			img:
-				'https://res.cloudinary.com/deiecmpac/image/upload/v1575729503/Dropdown/drp-computer_zkz8ec.jpg',
+			img: drpComputer,
 			item: ['Desktop PC', 'Notebooks', 'Mini PC', 'Diskless PC', 'Software']
 		},
 		{
 			title: 'Components',
-			img:
-				'https://res.cloudinary.com/deiecmpac/image/upload/v1575729503/Dropdown/drp-components_hwtvfr.jpg',
+			img: drpComponents,
 			item: [
 				'Processor',
 				'Motherboard',
@@ -31,8 +35,7 @@ const MenuBar = ({ show, setShow }) => {
 		},
 		{
 			title: 'Peripherals',
-			img:
-				'https://res.cloudinary.com/deiecmpac/image/upload/v1575729503/Dropdown/drp-peripherals_klxx1f.jpg',
+			img: drpPeripherals,
 			item: [
 				'Displays',
 				'Audio',
@@ -46,8 +49,7 @@ const MenuBar = ({ show, setShow }) => {
 		},
 		{
 			title: 'Net Devices',
-			img:
-				'https://res.cloudinary.com/deiecmpac/image/upload/v1575729504/Dropdown/drp-netdevices_x74hrs.jpg',
+			img: drpNet,
 			item: [
 				'Access Point/Range Extender',
 				'Adaptor',
@@ -59,8 +61,7 @@ const MenuBar = ({ show, setShow }) => {
 		},
 		{
 			title: 'Accessories',
-			img:
-				'https://res.cloudinary.com/deiecmpac/image/upload/v1575729521/Dropdown/drp-acessories_mxdxio.jpg',
+			img: drpAccessories,
 			item: [
 				'Batteries and Chargers',
 				'Cables',
@@ -75,8 +76,7 @@ const MenuBar = ({ show, setShow }) => {
 		},
 		{
 			title: 'Gadgets',
-			img:
-				'https://res.cloudinary.com/deiecmpac/image/upload/v1575729503/Dropdown/drp-gadgets_msvazj.jpg',
+			img: drpGadgets,
 			item: [
 				'Digital Camera',
 				'Media Player',

@@ -2,7 +2,7 @@ import React, { useState, useEffect, useCallback } from "react";
 import { Link } from "react-router-dom";
 import numeral from "numeral";
 import truncate from "cli-truncate";
-import { Image, Transformation, CloudinaryContext } from "cloudinary-react";
+import ProductThumb from "../../utils/ProductThumb";
 import validateDuplicate from "../../../utils/validators";
 import {
     addToCart,
@@ -60,24 +60,15 @@ const CardProduct = ({
 
     return (
         <div
-            className={`card--primary ${size} ${img[1] ? "" : "card--primary__disabled"
+            className={`card--primary ${size} ${img && img[1] ? "" : "card--primary__disabled"
                 }`}
             onMouseEnter={() => setShow(true)}
         >
             <div className="card--primary__main">
-                <Image
-                    className="card--primary__img"
-                    publicId={img ? img[0].public_id : ""}
-                >
-                    {" "}
-                    <Transformation quality="auto:low" />
-                </Image>
-                <Image
-                    className="card--primary__b-img"
-                    publicId={show && img[1] ? img[1].public_id : ""}
-                >
-                    <Transformation quality="auto:low" />
-                </Image>
+                <ProductThumb className="card--primary__img" img={img} alt={name} />
+                {show && img && img[1] ? (
+                    <ProductThumb className="card--primary__b-img" img={img} hover alt={name} />
+                ) : null}
 
                 <Link
                     to={`/overview/${name}`}

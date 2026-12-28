@@ -29,7 +29,7 @@ router.post(
 		const error = validationResult(req);
 
 		if (!error.isEmpty())
-			return req.json({ type: 'error', msg: error.array() });
+			return res.status(400).json({ type: 'error', msg: error.array() });
 
 		const { email, password } = req.body;
 		try {

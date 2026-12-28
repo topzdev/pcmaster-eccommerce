@@ -60,7 +60,7 @@ const Cart = ({ frontend: { cart } }) => {
                         <BackButton />
                         </Fragment>
 					) : (
-						<ProductEmpty title={'Cart is empty'} description={'Click the button below to start viewing products and add it to cart'} link={'/products/category=components'}/>
+						<ProductEmpty title={'Cart is empty'} description={'Click the button below to start viewing products and add it to cart'} link={'/products/?category=components'}/>
 					)}
 					
 				</div>

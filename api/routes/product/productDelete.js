@@ -2,6 +2,7 @@ const express = require('express');
 const router = express.Router();
 const cloudinary = require('cloudinary').v2;
 const verified = require('../../middleware/verify');
+const { deleteLocalImages } = require('../../utils/localUpload');
 //model
 const Product = require('../../model/Product');
 
@@ -39,12 +40,15 @@ router.delete('/:id', verified, async (req, res) => {
 });
 
 const deleteImage = public_ids => {
-	console.log(public_ids);
+	if (process.env.USE_LOCAL_UPLOADS === '1') {
+		return deleteLocalImages(public_ids);
+	}
 
-	cloudinary.api.delete_resources(public_ids, (error, result) => {
-		if (error) return { type: 'error', msg: 'Error on deleting images' };
-
-		if (result) return { type: 'success', msg: result };
+	return new Promise(resolve => {
+		cloudinary.api.delete_resources(public_ids, (error, result) => {
+			if (error) return resolve({ type: 'error', msg: 'Error on deleting images' });
+			return resolve({ type: 'success', msg: result });
+		});
 	});
 };
 

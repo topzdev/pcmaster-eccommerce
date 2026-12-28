@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="480" viewBox="0 0 640 480">
+  <rect width="640" height="480" fill="#172554"/>
+  <rect x="80" y="160" width="480" height="140" rx="10" fill="#1d4ed8"/>
+  <rect x="110" y="185" width="50" height="90" fill="#bfdbfe"/>
+  <rect x="180" y="185" width="50" height="90" fill="#bfdbfe"/>
+  <rect x="250" y="185" width="50" height="90" fill="#bfdbfe"/>
+  <rect x="320" y="185" width="50" height="90" fill="#bfdbfe"/>
+  <text x="320" y="370" text-anchor="middle" font-family="Arial, sans-serif" font-size="32" fill="#dbeafe">Memory</text>
+</svg>

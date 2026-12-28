@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="480" viewBox="0 0 640 480">
+  <rect width="640" height="480" fill="#111827"/>
+  <rect x="60" y="140" width="520" height="180" rx="16" fill="#1d4ed8"/>
+  <circle cx="180" cy="230" r="58" fill="#93c5fd"/>
+  <circle cx="320" cy="230" r="58" fill="#93c5fd"/>
+  <circle cx="460" cy="230" r="58" fill="#93c5fd"/>
+  <text x="320" y="390" text-anchor="middle" font-family="Arial, sans-serif" font-size="32" fill="#dbeafe">Graphics Card</text>
+</svg>

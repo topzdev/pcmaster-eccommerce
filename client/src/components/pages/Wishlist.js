@@ -31,7 +31,7 @@ const Wishlist = ({ frontend: { wishlist } }) => {
 								description={
 									'Click the button below to start viewing products and add it to wishlist'
 								}
-								link={'/products/category=components'}
+								link={'/products/?category=components'}
 							/>
 						)}
 					</div>

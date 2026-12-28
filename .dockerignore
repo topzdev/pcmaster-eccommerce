@@ -1,0 +1,5 @@
+**/node_modules
+**/.git
+client/build
+api/uploads
+**/.env

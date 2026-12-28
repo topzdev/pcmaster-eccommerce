@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="480" viewBox="0 0 640 480">
+  <rect width="640" height="480" fill="#1f2933"/>
+  <rect x="80" y="70" width="480" height="340" rx="18" fill="#334155"/>
+  <rect x="120" y="120" width="180" height="120" rx="8" fill="#64748b"/>
+  <rect x="330" y="120" width="180" height="40" rx="6" fill="#94a3b8"/>
+  <rect x="330" y="180" width="180" height="40" rx="6" fill="#94a3b8"/>
+  <text x="320" y="340" text-anchor="middle" font-family="Arial, sans-serif" font-size="36" fill="#e2e8f0">PC Part</text>
+</svg>

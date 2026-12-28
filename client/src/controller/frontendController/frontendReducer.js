@@ -15,8 +15,6 @@ import {
     TOGGLE_NAV,
     SET_SHOWCASE
 } from "../types";
-import { stat } from "fs";
-
 const initialState = {
     cart: getStorage("pcmaster-cart"),
     wishlist: getStorage("pcmaster-wishlist"),

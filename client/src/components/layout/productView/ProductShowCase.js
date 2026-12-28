@@ -32,7 +32,9 @@ const ProductShowCase = ({
 
             setLoading(false);
         } catch (error) {
-            console.log(error.response.data);
+            console.log(error.response && error.response.data);
+            setData([]);
+            setLoading(false);
         }
     };
 

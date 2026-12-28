@@ -2,7 +2,7 @@ import React from 'react';
 import truncate from 'cli-truncate';
 import numeral from 'numeral';
 import { Link } from 'react-router-dom';
-import { Image } from 'cloudinary-react';
+import ProductThumb from '../../utils/ProductThumb';
 const SearchCard = ({ data, onExit }) => {
 	const { name, img, price, _id } = data;
 	return (
@@ -12,7 +12,7 @@ const SearchCard = ({ data, onExit }) => {
 			className='card--search'
 		>
 			<div className='card--search__images'>
-				<Image className='image' publicId={img[0].public_id} alt={name}></Image>
+				<ProductThumb className='image' img={img} alt={name} />
 			</div>
 			<div className='card--search__body'>
 				<h1>{truncate(name, 90, { position: 'end' })}</h1>

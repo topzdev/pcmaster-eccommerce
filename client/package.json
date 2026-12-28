@@ -11,11 +11,12 @@
         "cli-truncate": "^2.0.0",
         "cloudinary-react": "^1.2.1",
         "express-fileupload": "^1.1.6",
+        "jquery": "^3.4.1",
+        "lodash": "^4.17.20",
         "material-ui-dropzone": "^2.4.7",
         "materialize-css": "^1.0.0",
         "notistack": "^0.9.6",
         "numeral": "^2.0.6",
-        "pcmaster-ecommerce": "file:..",
         "query-string": "^6.9.0",
         "rc-pagination": "^1.20.11",
         "react": "^16.14.0",
@@ -66,7 +67,7 @@
             "last 1 safari version"
         ]
     },
-    "proxy": "https://pcmaster-eccommerce-api.onrender.com",
+    "proxy": "http://127.0.0.1:3321",
     "engines": {
         "node": "10.16.3",
         "npm": "6.9.0"

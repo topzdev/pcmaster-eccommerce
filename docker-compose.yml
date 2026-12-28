@@ -1,0 +1,64 @@
+services:
+  mongo:
+    image: mongo:4.4
+    container_name: pcmaster-mongo
+    ports:
+      - "127.0.0.1:27018:27017"
+    volumes:
+      - pcmaster_mongo:/data/db
+    healthcheck:
+      test: ["CMD", "mongo", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    restart: "no"
+
+  api:
+    image: node:16-bullseye
+    container_name: pcmaster-api
+    working_dir: /app
+    volumes:
+      - ./api:/app
+      - api_node_modules:/app/node_modules
+      - api_uploads:/app/uploads
+    env_file:
+      - ./api/.env
+    environment:
+      PORT: "3321"
+      USE_LOCAL_UPLOADS: "1"
+    ports:
+      - "127.0.0.1:3321:3321"
+    depends_on:
+      mongo:
+        condition: service_healthy
+    command: ["sh", "-c", "npm install && node seed.js && node server.js"]
+    restart: "no"
+
+  client:
+    image: node:16-bullseye
+    container_name: pcmaster-client
+    working_dir: /app
+    volumes:
+      - ./client:/app
+      - client_node_modules:/app/node_modules
+    environment:
+      HOST: 0.0.0.0
+      PORT: "3320"
+      BROWSER: "none"
+      CI: "false"
+      CHOKIDAR_USEPOLLING: "true"
+      WATCHPACK_POLLING: "true"
+      API_PROXY_TARGET: http://api:3321
+      DANGEROUSLY_DISABLE_HOST_CHECK: "true"
+    ports:
+      - "127.0.0.1:3320:3320"
+    depends_on:
+      - api
+    command: ["sh", "-c", "npm install --legacy-peer-deps && npm start"]
+    restart: "no"
+
+volumes:
+  pcmaster_mongo:
+  api_node_modules:
+  client_node_modules:
+  api_uploads:

@@ -1,12 +1,13 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import HeaderChanger from '../utils/HeaderChanger';
+import missingImg from '../../resources/images/404.png';
 const Page404 = () => {
 	return (
 		<div className='page404'>
 			<HeaderChanger name={'404 Page not found '} description={'Your are not in the coverage area of PC Master'} />
 			<div className='page404__image'>
-				<img src='https://res.cloudinary.com/deiecmpac/image/upload/v1575744588/logo/404_v5v4eq.png' alt='Ow snap!' draggable />
+				<img src={missingImg} alt='Ow snap!' draggable />
 			</div>
 
 			<h1>Page not found</h1>

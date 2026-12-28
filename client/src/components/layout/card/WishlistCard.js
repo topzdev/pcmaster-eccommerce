@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import numeral from "numeral";
-import { Image } from "cloudinary-react";
+import ProductThumb from "../../utils/ProductThumb";
 import { connect } from "react-redux";
 import truncate from "cli-truncate";
 import {
@@ -23,7 +23,7 @@ const WishlistCard = ({
     return (
         <div className="card--wishlist">
             <div className="card--wishlist__img">
-                <Image publicId={img[0].public_id} draggable="false"></Image>
+                <ProductThumb img={img} alt={name} />
             </div>
             <Link to="/" className="card--wishlist__title">
                 {truncate(name, 80, { position: "end" })}

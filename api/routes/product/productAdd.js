@@ -3,6 +3,7 @@ const router = express.Router();
 const { check, validationResult } = require('express-validator');
 const cloudinary = require('cloudinary').v2;
 const verified = require('../../middleware/verify');
+const { saveLocalImages } = require('../../utils/localUpload');
 
 //Model
 const Product = require('../../model/Product');
@@ -103,12 +104,15 @@ router.post(
 );
 
 const uploadImage = images => {
+	if (process.env.USE_LOCAL_UPLOADS === '1') {
+		return saveLocalImages(images);
+	}
+
 	const promises = images.map(image =>
 		cloudinary.uploader.upload(image.tempFilePath)
 	);
 
 	return Promise.all(promises).then(results => {
-		console.log('henlloo', results);
 		return results;
 	});
 };

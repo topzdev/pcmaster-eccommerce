@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import numeral from 'numeral';
 import NumericField from '../input/NumericField';
-import { Image, Transformation } from 'cloudinary-react';
+import ProductThumb from '../../utils/ProductThumb';
 import { connect } from 'react-redux';
 import truncate from 'cli-truncate';
 import {
@@ -22,7 +22,7 @@ const CartCard = ({ data, updateCart, removeCart }) => {
 	return (
 		<div className='card--cart'>
 			<div className='card--cart__img'>
-				<Image publicId={img[0].public_id}></Image>
+				<ProductThumb img={img} alt={name} />
 			</div>
 			<div className='card--cart__description'>
 				<Link to={`/overview/${name}`} className='card--cart__title'>

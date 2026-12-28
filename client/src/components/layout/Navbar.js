@@ -6,6 +6,7 @@ import { toggleNav } from '../../controller/frontendController/frontendActions';
 import { connect } from 'react-redux';
 import CartIcon from '../include/icons/CartIcon'
 import HeartIcon from '../include/icons/HeartIcon'
+import logo from '../../resources/images/pc-master-logo.png'
 const Navbar = ({ frontend: { cart, wishlist }, toggleNav }) => {
 	const [show, setShow] = useState(false);
 	const [scroll, setScroll] = useState({
@@ -42,7 +43,7 @@ const Navbar = ({ frontend: { cart, wishlist }, toggleNav }) => {
 						<span></span>
 					</button>
 					<Link to='/' className='navbar__brand'>
-						<img src='https://res.cloudinary.com/deiecmpac/image/upload/v1575744588/logo/pc-master-logo_fv9qjv.png' alt='PC Master Logo' className='navbar__logo' />
+						<img src={logo} alt='PC Master Logo' className='navbar__logo' />
 					</Link>
 					<div className='navbar__search'>
 						<SearchBar />
